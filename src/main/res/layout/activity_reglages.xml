@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/reglages_grande" android:textSize="15sp"
+            android:textStyle="bold" android:textColor="@color/ink" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Cadran de gauche" android:textSize="12sp"
+            android:textColor="@color/ink_muted" android:layout_marginTop="10dp" />
+        <Spinner android:id="@+id/choix_gauche"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:background="@color/surface_hi"
+            android:paddingStart="12dp" android:paddingEnd="12dp" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Cadran de droite" android:textSize="12sp"
+            android:textColor="@color/ink_muted" android:layout_marginTop="12dp" />
+        <Spinner android:id="@+id/choix_droite"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:background="@color/surface_hi"
+            android:paddingStart="12dp" android:paddingEnd="12dp" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/reglages_theme" android:textSize="15sp"
+            android:textStyle="bold" android:textColor="@color/ink" android:layout_marginTop="24dp" />
+
+        <RadioGroup android:id="@+id/themes"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginTop="6dp">
+            <RadioButton android:id="@+id/th_auto" android:layout_width="wrap_content"
+                android:layout_height="44dp" android:text="@string/theme_auto"
+                android:textColor="@color/ink" android:buttonTint="@color/accent" />
+            <RadioButton android:id="@+id/th_nuit" android:layout_width="wrap_content"
+                android:layout_height="44dp" android:text="@string/theme_nuit"
+                android:textColor="@color/ink" android:buttonTint="@color/accent" />
+            <RadioButton android:id="@+id/th_jour" android:layout_width="wrap_content"
+                android:layout_height="44dp" android:text="@string/theme_jour"
+                android:textColor="@color/ink" android:buttonTint="@color/accent" />
+        </RadioGroup>
+
+        <CheckBox android:id="@+id/cb_aiguille"
+            android:layout_width="wrap_content" android:layout_height="44dp"
+            android:text="@string/reglages_aiguille" android:textColor="@color/ink"
+            android:buttonTint="@color/accent" android:layout_marginTop="6dp" />
+
+        <Button android:id="@+id/btn_deconnecter"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:layout_marginTop="24dp"
+            android:textAllCaps="false" android:textColor="@color/danger"
+            android:text="@string/btn_deconnecter" />
+    </LinearLayout>
+</ScrollView>

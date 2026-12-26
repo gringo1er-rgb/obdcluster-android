@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette d'instrument : fond très sombre, marquages froids, aiguille ambre.
+         Pas de dégradé, pas de verre : ce qui compte se lit d'un coup d'œil. -->
+    <color name="bg">#07090C</color>
+    <color name="surface">#11151B</color>
+    <color name="surface_hi">#1A202A</color>
+    <color name="ink">#F2F5F8</color>
+    <color name="ink_muted">#8C97A6</color>
+    <color name="track">#252D38</color>
+    <color name="accent">#FFA928</color>
+    <color name="ok">#46C08A</color>
+    <color name="warn">#FFC24B</color>
+    <color name="danger">#FF5A5A</color>
+    <color name="night_bg">#000000</color>
+    <color name="night_surface">#0A0A0A</color>
+</resources>

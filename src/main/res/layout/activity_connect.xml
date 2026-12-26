@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@color/bg"
+    android:padding="20dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/titre_connect" android:textSize="22sp" android:textStyle="bold"
+        android:textColor="@color/ink" android:layout_marginBottom="4dp" />
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Le boîtier doit d'abord être appairé dans les réglages Bluetooth du téléphone (code usuel 1234)."
+        android:textSize="13sp" android:textColor="@color/ink_muted" android:layout_marginBottom="16dp" />
+
+    <Spinner android:id="@+id/devices"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:background="@color/surface_hi"
+        android:paddingStart="12dp" android:paddingEnd="12dp" />
+
+    <EditText android:id="@+id/mac_manual"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:hint="ou adresse MAC — AA:BB:CC:DD:EE:FF"
+        android:inputType="textCapCharacters" android:textSize="13sp"
+        android:textColor="@color/ink" android:textColorHint="@color/ink_muted"
+        android:background="@color/surface_hi"
+        android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:importantForAutofill="no" />
+
+    <RadioGroup android:id="@+id/transports"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="14dp">
+        <RadioButton android:id="@+id/tr_auto" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Auto" android:checked="true"
+            android:textColor="@color/ink" android:buttonTint="@color/accent" />
+        <RadioButton android:id="@+id/tr_classic" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="ELM327" android:layout_marginStart="14dp"
+            android:textColor="@color/ink" android:buttonTint="@color/accent" />
+        <RadioButton android:id="@+id/tr_ble" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="BLE" android:layout_marginStart="14dp"
+            android:textColor="@color/ink" android:buttonTint="@color/accent" />
+    </RadioGroup>
+
+    <Button android:id="@+id/btn_connect"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="@color/accent" android:textColor="#1A1000"
+        android:textAllCaps="false" android:textSize="16sp"
+        android:text="@string/btn_connecter" />
+
+    <Button android:id="@+id/btn_essai"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:textAllCaps="false" android:textColor="@color/ink_muted"
+        android:text="Voir le combiné sans boîtier (essai)" />
+
+    <TextView android:id="@+id/statut"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:textSize="13sp"
+        android:textColor="@color/warn" android:text="" />
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:textSize="11sp"
+        android:textColor="@color/ink_muted" android:text="@string/privacite" />
+</LinearLayout>

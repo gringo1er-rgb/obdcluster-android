@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OBD Combiné</string>
+    <string name="titre_connect">Connexion au boîtier</string>
+    <string name="titre_cluster">Combiné</string>
+    <string name="btn_connecter">Connecter</string>
+    <string name="btn_deconnecter">Déconnecter</string>
+    <string name="btn_reglages">Réglages</string>
+    <string name="etat_hors">Hors ligne</string>
+    <string name="notif_titre">OBD Combiné</string>
+    <string name="notif_canal">Combiné en service</string>
+    <string name="hors_service">Aucune donnée depuis %s</string>
+    <string name="reglages_grande">Grands cadrans</string>
+    <string name="reglages_theme">Ambiance</string>
+    <string name="theme_nuit">Nuit (noir profond)</string>
+    <string name="theme_jour">Jour (contraste fort)</string>
+    <string name="theme_auto">Automatique</string>
+    <string name="reglages_aiguille">Aiguille animée</string>
+    <string name="aucun_pid">Aucun paramètre disponible — branche le boîtier</string>
+    <string name="privacite">Aucune permission réseau : cette application ne peut pas se connecter à Internet.</string>
+</resources>
