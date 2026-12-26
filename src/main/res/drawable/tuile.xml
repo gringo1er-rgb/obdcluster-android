@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Fond de tuile sobre : sans l'anneau, c'est ce qui continue de séparer
+         visuellement les petits cadrans, sans ajouter d'information. -->
+    <solid android:color="@color/surface" />
+    <corners android:radius="10dp" />
+</shape>

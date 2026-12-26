@@ -10,7 +10,7 @@ dans le code.
 
 ## Télécharger
 
-`OBD-Combiné-1.0.apk` — voir la page [Releases](../../releases) ou le lien de
+`OBD-Cluster-1.1.apk` — voir la page [Releases](../../releases) ou le lien de
 distribution habituel. Signature `CN=OBD Bridge`, donc installable à côté
 d'OBD Bridge sans conflit.
 
@@ -85,3 +85,10 @@ elle n'est pas dans le dépôt.
   zone rouge, valeurs)
 - **non vérifié** : le paysage (la rotation de l'émulateur n'a pas tenu) et le
   comportement sur un véhicule réel, qui demande le boîtier
+
+## Notes de version
+
+- **1.1** — arcs supprimés (ils n'étaient pas lisibles en l'état, voir le
+  commentaire de commit) ; zone rouge du compte-tours rendue en graduations
+  rouges ; fond de tuile sur les petits cadrans ; **écran maintenu allumé** tant
+  que le combiné est affiché (`FLAG_KEEP_SCREEN_ON`, relâché en quittant l'écran).

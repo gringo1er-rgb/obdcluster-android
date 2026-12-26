@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.Gravity;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.GridLayout;
 import android.widget.TextView;
 
@@ -76,6 +77,8 @@ public class ClusterActivity extends AppCompatActivity implements Bus.Listener {
     private final List<String> clesPetits = new ArrayList<>();
     private int dernierNombreDeColonnes = 0;
 
+    private float dp(float v) { return v * getResources().getDisplayMetrics().density; }
+
     private static Spec specDe(String cle) {
         for (Spec s : SPECS) if (s.key.equals(cle)) return s;
         Pid.Def d = Pid.byKey(cle);
@@ -88,6 +91,11 @@ public class ClusterActivity extends AppCompatActivity implements Bus.Listener {
         super.onCreate(b);
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
         setContentView(R.layout.activity_cluster);
+
+        // Le combiné sert à être regardé en conduisant : l'écran ne doit pas
+        // s'éteindre tout seul. Le drapeau est lié à la fenêtre de cette
+        // activité, il se relâche donc dès qu'on la quitte.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         etat = findViewById(R.id.etat);
         defauts = findViewById(R.id.defauts);
@@ -173,6 +181,8 @@ public class ClusterActivity extends AppCompatActivity implements Bus.Listener {
             lp.height = (int) (108 * getResources().getDisplayMetrics().density);
             lp.setMargins(4, 4, 4, 4);
             g.setLayoutParams(lp);
+            g.setBackgroundResource(R.drawable.tuile);
+            g.setPadding((int) dp(6), (int) dp(6), (int) dp(6), (int) dp(6));
             g.configure(s.label, s.unit, s.min, s.max, s.dec);
             if (s.red != null) g.redline(s.red);
             g.thresholds(s.warnLo, s.warnHi, s.dangLo, s.dangHi);

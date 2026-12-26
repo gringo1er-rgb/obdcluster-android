@@ -41,8 +41,6 @@ public class GaugeView extends View {
     private boolean hasValue = false;
     private ValueAnimator anim;
 
-    private final Paint arc = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint arcValue = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint tick = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint tickMajor = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint txt = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -59,10 +57,6 @@ public class GaugeView extends View {
     public GaugeView(Context c, AttributeSet a) { super(c, a); init(); }
 
     private void init() {
-        arc.setStyle(Paint.Style.STROKE);
-        arc.setStrokeCap(Paint.Cap.ROUND);
-        arcValue.setStyle(Paint.Style.STROKE);
-        arcValue.setStrokeCap(Paint.Cap.ROUND);
         needle.setStyle(Paint.Style.STROKE);
         needle.setStrokeCap(Paint.Cap.ROUND);
         txt.setTextAlign(Paint.Align.CENTER);
@@ -137,74 +131,54 @@ public class GaugeView extends View {
         float w = getWidth(), h = getHeight();
         if (w <= 0 || h <= 0) return;
         boolean compact = w < dp(150);
-        float stroke = compact ? dp(7) : dp(11);
-        float pad = stroke / 2f + dp(3);
-        box.set(pad, pad, w - pad, h - pad);
+        box.set(dp(4), dp(4), w - dp(4), h - dp(4));
+        float cx = box.centerX(), cy = box.centerY(), r = box.width() / 2f;
 
-        arc.setColor(colTrack);
-        arc.setStrokeWidth(stroke);
-        c.drawArc(box, START, SWEEP, false, arc);
-
-        // zone rouge
-        if (redFrom != null && !compact) {
-            arc.setColor(colDanger);
-            arc.setAlpha(120);
-            c.drawArc(box, angleOf(redFrom), angleOf(max) - angleOf(redFrom), false, arc);
-            arc.setAlpha(255);
-        }
-
-        // graduations
+        // Graduations. Dans la zone rouge elles basculent en rouge : c'est ce qui
+        // conserve l'information de danger maintenant que l'anneau a disparu.
         if (!compact) {
             int pas = 10;
-            tick.setColor(colMuted); tick.setStrokeWidth(dp(1.4f));
-            tickMajor.setColor(colInk); tickMajor.setStrokeWidth(dp(2.4f));
+            tick.setStrokeWidth(dp(1.4f));
+            tickMajor.setStrokeWidth(dp(2.4f));
             txt.setColor(colMuted);
             txt.setTextSize(dp(9));
-            float rOut = box.width() / 2f, cx = box.centerX(), cy = box.centerY();
             for (int i = 0; i <= pas; i++) {
                 float frac = i / (float) pas;
                 float ang = (float) Math.toRadians(START + SWEEP * frac);
                 boolean major = i % 2 == 0;
-                float r1 = rOut - (major ? dp(15) : dp(9));
+                float rv = min + (max - min) * frac;
+                boolean dansZoneRouge = redFrom != null && rv >= redFrom;
+                Paint pinceau = major ? tickMajor : tick;
+                pinceau.setColor(dansZoneRouge ? colDanger : (major ? colInk : colMuted));
+                float r1 = r - (major ? dp(15) : dp(9));
                 c.drawLine(cx + (float) Math.cos(ang) * r1, cy + (float) Math.sin(ang) * r1,
-                            cx + (float) Math.cos(ang) * (rOut - dp(3)),
-                            cy + (float) Math.sin(ang) * (rOut - dp(3)),
-                            major ? tickMajor : tick);
+                           cx + (float) Math.cos(ang) * (r - dp(3)),
+                           cy + (float) Math.sin(ang) * (r - dp(3)), pinceau);
                 if (major) {
-                    float rv = min + (max - min) * frac;
                     c.drawText(String.valueOf(Math.round(rv)),
-                            cx + (float) Math.cos(ang) * (rOut - dp(27)),
-                            cy + (float) Math.sin(ang) * (rOut - dp(27)) + dp(3.5f), txt);
+                            cx + (float) Math.cos(ang) * (r - dp(27)),
+                            cy + (float) Math.sin(ang) * (r - dp(27)) + dp(3.5f), txt);
                 }
             }
         }
 
-        // arc de valeur
-        float t = (shown - min) / (max - min);
-        if (t > 0.001f) {
-            arcValue.setColor(hasValue ? statusColor() : colTrack);
-            arcValue.setStrokeWidth(stroke);
-            c.drawArc(box, START, SWEEP * Math.max(0f, Math.min(1f, t)), false, arcValue);
-        }
-
-        float cx = box.centerX(), cy = box.centerY(), r = box.width() / 2f;
-
-        // aiguille
+        // Aiguille
         if (!compact && hasValue) {
             float ang = (float) Math.toRadians(angleOf(shown));
             needle.setColor(colAccent);
             needle.setStrokeWidth(dp(3.4f));
-            c.drawLine(cx, cy, cx + (float) Math.cos(ang) * (r - stroke - dp(6)),
-                       cy + (float) Math.sin(ang) * (r - stroke - dp(6)), needle);
-            needle.setColor(colAccent);
+            c.drawLine(cx, cy, cx + (float) Math.cos(ang) * (r - dp(22)),
+                       cy + (float) Math.sin(ang) * (r - dp(22)), needle);
             c.drawCircle(cx, cy, dp(4.5f), needle);
         }
 
-        // lecture numérique
-        String v = hasValue ? String.format(Locale.FRANCE, decimals == 0 ? "%.0f" : "%." + decimals + "f", shown) : "–";
+        // Lecture numérique : seule donnée chiffrée, sa couleur porte l'état
+        String v = hasValue
+                ? String.format(Locale.FRANCE, decimals == 0 ? "%.0f" : "%." + decimals + "f", shown)
+                : "–";
         txtBig.setColor(hasValue ? statusColor() : colMuted);
-        txtBig.setTextSize(compact ? dp(20) : dp(38));
-        float yNum = compact ? cy + dp(7) : cy + dp(2);
+        txtBig.setTextSize(compact ? dp(22) : dp(38));
+        float yNum = compact ? cy + dp(8) : cy + dp(2);
         c.drawText(v, cx, yNum, txtBig);
 
         if (!unit.isEmpty()) {
